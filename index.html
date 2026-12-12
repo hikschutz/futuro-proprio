@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="favicon.png" />
+    <title>Futuro Próprio — Construa o seu futuro</title>
+    <meta name="description" content="Futuro Próprio: comunidade atemporal sobre soberania profissional, audiência própria, venda direta e IA no futuro do trabalho." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Futuro Próprio — Soberania profissional. Para sempre." />
+    <meta property="og:description" content="Comunidade sobre soberania, audiência própria, venda direta e IA aplicada no futuro do trabalho." />
+    <meta property="og:image" content="og-cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Futuro Próprio — Soberania profissional. Para sempre." />
+    <meta name="twitter:description" content="Comunidade atemporal sobre soberania profissional e o futuro do trabalho." />
+    <meta name="twitter:image" content="og-cover.jpg" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+    </style>
+    <style>
+      :root{
+        --void:#050508;
+        --olive:#141b0c;
+        --olive-deep:#0c1106;
+        --olive-soft:#1d2812;
+        --cream:#f6f2e5;
+        --cream-2:#efe9d7;
+        --ink:#20260f;
+        --ink-soft:#4a5138;
+        --lime:#d9e36c;
+        --lime-deep:#c3d147;
+        --petrol:#17384c;
+        --petrol-deep:#102a3a;
+        --gold:#c8a668;
+        --pink:#f4d7dc;
+        --lilac:#ded7f2;
+        --sky:#d2e5f1;
+        --butter:#f5ebc6;
+        --mint:#d9ead2;
+        --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --radius: 26px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        background: var(--olive-deep);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      img, svg { display: block; }
+      a { color: inherit; }
+      ::selection { background: var(--lime); color: var(--olive-deep); }
+
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+      .serif { font-family: var(--serif); }
+      .serif em { font-style: italic; }
+
+      /* ---------- Header ---------- */
+      header.site {
+        position: fixed; inset: 0 0 auto 0; z-index: 60;
+        background: rgba(5,5,8,.55);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(246,242,229,.08);
+      }
+      header.site .bar {
+        max-width: 1240px; margin: 0 auto; padding: 12px 24px;
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--cream); min-height: 44px; }
+      .brand .mark { width: 30px; height: 30px; flex: none; object-fit: contain; display: block; }
+      .brand .logo-full { height: 44px; width: auto; max-width: 100%; object-fit: contain; display: block; }
+      .brand .name { font-family: var(--serif); font-size: 20px; letter-spacing: .01em; }
+      .brand .name em { color: var(--lime); }
+
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 48px; padding: 13px 26px; border-radius: 999px;
+        font-family: var(--sans); font-size: 15px; font-weight: 600; letter-spacing: .01em;
+        text-decoration: none; border: 1px solid transparent; cursor: pointer;
+        transition: transform .18s ease, background .18s ease, color .18s ease, border-color .18s ease;
+      }
+      .btn-lime { background: var(--lime); color: #232a08; }
+      .btn-lime:hover { background: var(--lime-deep); transform: translateY(-1px); }
+      .btn-ghost { background: transparent; color: var(--cream); border-color: rgba(246,242,229,.35); }
+      .btn-ghost:hover { border-color: var(--cream); transform: translateY(-1px); }
+      .btn-dark { background: var(--olive); color: var(--cream); }
+      .btn-dark:hover { background: var(--olive-soft); transform: translateY(-1px); }
+      .btn-small { min-height: 42px; padding: 9px 20px; font-size: 14px; }
+      header .btn { min-height: 42px; padding: 9px 20px; font-size: 14px; }
+
+      /* ---------- Hero / Official Cover ---------- */
+      .hero {
+        position: relative;
+        background: #0e2b1f;
+        color: var(--cream);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 74px 0 42px;
+        overflow: hidden;
+      }
+      .hero-grid-bg {
+        position: absolute;
+        left: -15%;
+        right: -15%;
+        bottom: -80px;
+        height: 64%;
+        pointer-events: none;
+        z-index: 1;
+        perspective: 420px;
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 38%, rgba(0,0,0,0.95) 80%, transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 38%, rgba(0,0,0,0.95) 80%, transparent 100%);
+      }
+      .hero-grid-plane {
+        position: absolute;
+        inset: 0;
+        transform: rotateX(68deg);
+        transform-origin: center top;
+        background-image:
+          linear-gradient(to right, rgba(218, 182, 92, 0.22) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(218, 182, 92, 0.22) 1px, transparent 1px);
+        background-size: 64px 48px;
+        animation: heroGridDrift 18s linear infinite;
+      }
+      @keyframes heroGridDrift {
+        0% { background-position: 0 0; }
+        100% { background-position: 0 48px; }
+      }
+      .hero-cover-wrap {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .hero-cover-frame {
+        position: relative;
+        overflow: hidden;
+        background: transparent;
+        -webkit-mask-image:
+          linear-gradient(to right, transparent 0%, black 11%, black 89%, transparent 100%),
+          linear-gradient(to bottom, black 0%, black 86%, transparent 100%);
+        -webkit-mask-composite: source-in;
+        mask-image:
+          linear-gradient(to right, transparent 0%, black 11%, black 89%, transparent 100%),
+          linear-gradient(to bottom, black 0%, black 86%, transparent 100%);
+        mask-composite: intersect;
+      }
+      .hero-cover-frame::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(115deg, transparent 35%, rgba(218, 182, 92, 0.11) 50%, transparent 65%);
+        transform: translateX(-100%);
+        animation: heroShimmer 9s ease-in-out infinite;
+      }
+      .hero-cover {
+        display: block;
+        width: 100%;
+        max-height: 62svh;
+        object-fit: contain;
+        margin: 0 auto;
+      }
+      @keyframes heroFloat {
+        0% { transform: scale(1); }
+        100% { transform: scale(1.028); }
+      }
+      @keyframes heroShimmer {
+        0%, 20% { transform: translateX(-100%); }
+        60%, 100% { transform: translateX(100%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hero-cover, .hero-cover-frame::after, .hero-grid-plane { animation: none; }
+      }
+      .hero-inner {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 18px 24px 28px;
+      }
+      .hero .sub {
+        margin: 0; max-width: 680px; font-size: clamp(16px, 2vw, 19px); line-height: 1.65; color: #dfe3cb;
+      }
+      .hero .cta-row { margin-top: 24px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+      .hero .note { margin-top: 14px; font-size: 13.5px; color: #a7b89c; }
+      .hero-chips {
+        position: relative; z-index: 3; padding: 0 24px;
+        display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      }
+      .hero-chips span {
+        font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: #cfd3ba;
+        border: 1px solid rgba(246,242,229,.22); background: rgba(5,5,8,.28);
+        padding: 8px 14px; border-radius: 999px;
+      }
+
+      /* ---------- Sections ---------- */
+      section { position: relative; }
+      .light { background: var(--cream); color: var(--ink); }
+      .light-2 { background: var(--cream-2); }
+      .dark { background: var(--olive); color: var(--cream); }
+      .dark-deep { background: var(--olive-deep); color: var(--cream); }
+      .pad { padding: 84px 0; }
+      .pad-sm { padding: 60px 0; }
+      .kicker {
+        font-size: 12.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+        color: var(--ink-soft); margin: 0 0 18px;
+      }
+      .dark .kicker, .dark-deep .kicker { color: #a9b184; }
+      h2.title {
+        font-family: var(--serif); font-weight: 400; letter-spacing: -.01em;
+        font-size: clamp(32px, 4.6vw, 52px); line-height: 1.12; margin: 0 0 20px; max-width: 760px;
+      }
+      h2.title em { color: #7a8c1e; }
+      .dark h2.title em, .dark-deep h2.title em { color: var(--lime); }
+      .lead { font-size: 17.5px; line-height: 1.7; max-width: 640px; margin: 0; }
+      .light .lead { color: #3c4329; }
+      .dark .lead, .dark-deep .lead { color: #c6cbb0; }
+      .center { text-align: center; }
+      .center h2.title, .center .lead { margin-left: auto; margin-right: auto; }
+      .center .kicker { text-align: center; }
+
+      /* ---------- Intro + soon card ---------- */
+      .intro-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+      .soon-card {
+        background: linear-gradient(160deg, var(--petrol), var(--petrol-deep));
+        color: var(--cream); border-radius: var(--radius); padding: 38px 36px;
+        box-shadow: 0 30px 60px rgba(16,42,58,.28);
+      }
+      .soon-card .tag {
+        display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+        background: var(--lime); color: #232a08; border-radius: 999px; padding: 6px 13px;
+      }
+      .soon-card h3 { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.2; margin: 20px 0 12px; }
+      .soon-card p { margin: 0 0 14px; line-height: 1.65; color: #cfdde6; font-size: 15.5px; }
+      .soon-card ul { list-style: none; margin: 20px 0 26px; padding: 0; }
+      .soon-card li { padding: 10px 0; border-top: 1px solid rgba(246,242,229,.14); font-size: 15px; display: flex; gap: 10px; align-items: baseline; }
+      .soon-card li::before { content: "✳"; color: var(--gold); font-size: 13px; }
+      .soon-card .btn { width: 100%; }
+      .fineprint { font-size: 13px; color: #9db4c0; margin-top: 14px; text-align: center; }
+
+      /* ---------- Manifesto ---------- */
+      .poster-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius);
+        padding: clamp(44px, 5.5vw, 68px) clamp(24px, 5vw, 60px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #0b1610;
+        border: 1px solid rgba(200,166,104,.28);
+        box-shadow: 0 28px 64px rgba(0,0,0,.38);
+        text-align: center;
+      }
+      .poster-card .poster-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 58%;
+        z-index: 0;
+        pointer-events: none;
+      }
+      .poster-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background: linear-gradient(
+          to bottom,
+          rgba(7, 13, 9, 0.72) 0%,
+          rgba(7, 13, 9, 0.52) 55%,
+          rgba(7, 13, 9, 0.28) 100%
+        );
+      }
+      .poster-card .poster-content {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+      }
+      .poster-card .big {
+        font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 4.6vw, 52px); line-height: 1.12;
+        max-width: 820px; margin: 0 auto; color: var(--cream);
+        text-shadow: 0 2px 22px rgba(5, 8, 6, 0.85);
+      }
+      .poster-card .big em { color: var(--lime); }
+      .poster-card .poster-sub {
+        max-width: 650px; margin: 20px auto 0; line-height: 1.65; color: #e2e6d3; font-size: 16.5px;
+        text-shadow: 0 2px 16px rgba(5, 8, 6, 0.9);
+      }
+      .belief-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 24px; }
+      .belief {
+        background: var(--cream); color: var(--ink); border-radius: var(--radius); padding: 24px 26px 32px;
+        display: flex; flex-direction: column;
+      }
+      .belief-art {
+        width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden;
+        background: #f5f0e2; border: 1px solid rgba(20, 27, 12, 0.08);
+        margin-bottom: 20px;
+      }
+      .belief-art img {
+        width: 100%; height: 100%; object-fit: cover; object-position: center 51%;
+        display: block; mix-blend-mode: multiply;
+        transition: transform .55s cubic-bezier(.2,.7,.2,1);
+      }
+      .belief:hover .belief-art img { transform: scale(1.04); }
+      .belief h3 { font-family: var(--serif); font-weight: 400; font-size: 24px; margin: 0 0 12px; line-height: 1.25; }
+      .belief h3 em { color: #7a8c1e; }
+      .belief p { margin: 0; line-height: 1.65; color: #454c30; font-size: 15.5px; }
+      .belief .n { font-size: 12px; font-weight: 700; letter-spacing: .18em; color: #8a916d; text-transform: uppercase; display: block; margin-bottom: 10px; }
+
+      /* ---------- Who it's for ---------- */
+      .who-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+      .who {
+        border-radius: var(--radius); padding: 22px 26px 32px; background: #fffdf4;
+        border: 1px solid rgba(32,38,15,.08); box-shadow: 0 18px 40px rgba(32,38,15,.06);
+        display: flex; flex-direction: column; overflow: hidden;
+      }
+      .who.alt { background: var(--olive); color: var(--cream); border-color: transparent; }
+      .who-media {
+        width: calc(100% + 52px); height: 285px; margin: -22px -26px 24px; overflow: hidden;
+        background: rgba(20,27,12,.06);
+      }
+      .who-media img {
+        width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
+        display: block; transition: transform .55s cubic-bezier(.2,.7,.2,1);
+      }
+      .who:hover .who-media img { transform: scale(1.04); }
+      .who-media img.crop-closer {
+        object-position: 39% 25%;
+        transform: scale(1.42);
+        transform-origin: 39% 25%;
+      }
+      .who:hover .who-media img.crop-closer { transform: scale(1.48); }
+      .who h3 { font-family: var(--serif); font-weight: 400; font-size: 25px; margin: 0 0 12px; line-height: 1.22; }
+      .who p { margin: 0 0 16px; line-height: 1.65; font-size: 15.5px; color: #454c30; }
+      .who.alt p { color: #c6cbb0; }
+      .who ul { margin: 0; padding: 0; list-style: none; }
+      .who li { padding: 8px 0 8px 22px; position: relative; font-size: 14.5px; line-height: 1.5; }
+      .who li::before { content: "—"; position: absolute; left: 0; color: #98a05e; }
+      .also { margin-top: 26px; text-align: center; font-size: 16px; color: var(--ink-soft); }
+      .also b { color: var(--ink); font-weight: 600; }
+
+      /* ---------- Benefits grid ---------- */
+      .benefits { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin-top: 54px; }
+      .benefit {
+        border-radius: var(--radius); padding: 26px 26px; grid-column: span 2;
+        display: flex; flex-direction: column; min-height: 168px;
+      }
+      .benefit.wide { grid-column: span 3; }
+      .benefit h3 { font-family: var(--serif); font-weight: 400; font-size: 23px; line-height: 1.25; margin: 0 0 10px; }
+      .benefit p { margin: 0; font-size: 15px; line-height: 1.6; color: #454c30; }
+      .benefit .ic { font-size: 22px; margin-bottom: auto; padding-bottom: 18px; color: #6c772f; }
+      .b-pink { background: var(--pink); } .b-lilac { background: var(--lilac); }
+      .b-sky { background: var(--sky); } .b-butter { background: var(--butter); }
+      .b-mint { background: var(--mint); } .b-cream { background: #fffdf4; border: 1px solid rgba(32,38,15,.08); }
+      /* CSS mockups */
+      .mock {
+        margin-top: 20px; background: rgba(255,255,255,.65); border: 1px solid rgba(32,38,15,.08);
+        border-radius: 16px; padding: 14px; font-size: 12.5px; color: #454c30;
+      }
+      .mock .row { display: flex; align-items: center; gap: 9px; padding: 7px 4px; border-top: 1px solid rgba(32,38,15,.07); }
+      .mock .row:first-child { border-top: 0; }
+      .mock .pic { width: 26px; height: 26px; border-radius: 50%; flex: none; }
+      .mock .bar { height: 8px; border-radius: 99px; background: rgba(32,38,15,.16); }
+      .mock .bar.short { width: 46%; } .mock .bar.mid { width: 68%; }
+      .mock .play {
+        width: 34px; height: 34px; border-radius: 50%; background: var(--olive); color: var(--lime);
+        display: flex; align-items: center; justify-content: center; font-size: 12px; flex: none;
+      }
+      .mock .chip { background: rgba(32,38,15,.08); border-radius: 999px; padding: 4px 10px; font-size: 11.5px; }
+
+      /* ---------- Teachers carousel ---------- */
+      .carousel-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+      .arrows { display: flex; gap: 10px; flex: none; }
+      .arrow {
+        width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(246,242,229,.3);
+        background: var(--olive-soft); color: var(--cream); font-size: 20px; cursor: pointer;
+        display: flex; align-items: center; justify-content: center; transition: background .18s ease, transform .18s ease;
+      }
+      .arrow:hover { background: #2a3a18; transform: translateY(-1px); }
+      .track-scroll {
+        display: flex; gap: 18px; overflow-x: auto; padding: 40px 4px 18px;
+        scroll-snap-type: x mandatory; scrollbar-width: none;
+      }
+      .track-scroll::-webkit-scrollbar { display: none; }
+      .teacher {
+        scroll-snap-align: start; flex: 0 0 min(300px, 82vw);
+        background: var(--cream); color: var(--ink); border-radius: var(--radius); padding: 30px 28px;
+      }
+      .teacher .avatar {
+        width: 64px; height: 64px; border-radius: 50%; margin-bottom: 18px;
+        display: flex; align-items: center; justify-content: center;
+        font-family: var(--serif); font-size: 24px; background: var(--lilac); color: #453a75;
+      }
+      .teacher:nth-child(2) .avatar { background: var(--sky); color: #274b63; }
+      .teacher:nth-child(3) .avatar { background: var(--pink); color: #74303e; }
+      .teacher:nth-child(4) .avatar { background: var(--butter); color: #6d5c14; }
+      .teacher:nth-child(5) .avatar { background: var(--mint); color: #2f5426; }
+      .teacher h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; margin: 0 0 6px; line-height: 1.25; }
+      .teacher .role { font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #7c855c; margin: 0 0 12px; }
+      .teacher p { margin: 0; font-size: 14.5px; line-height: 1.6; color: #454c30; }
+      .teacher .soon { display: inline-block; margin-top: 16px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #8a6d1f; background: var(--butter); padding: 5px 11px; border-radius: 999px; }
+
+      /* ---------- Onboarding ---------- */
+      .onboard-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+      .platform {
+        background: linear-gradient(165deg, #232d13, #161f0a); border: 1px solid rgba(217,227,108,.16);
+        border-radius: var(--radius); padding: 22px; box-shadow: 0 34px 70px rgba(0,0,0,.35);
+      }
+      .platform .topbar { display: flex; gap: 7px; padding: 2px 2px 16px; }
+      .platform .topbar i { width: 11px; height: 11px; border-radius: 50%; background: rgba(246,242,229,.25); }
+      .platform .topbar i:first-child { background: var(--lime); }
+      .platform .screen { background: rgba(246,242,229,.05); border-radius: 18px; padding: 24px; }
+      .platform h4 { font-family: var(--serif); font-weight: 400; font-size: 24px; margin: 0 0 6px; color: var(--cream); }
+      .platform .screen p { margin: 0 0 18px; color: #aeb693; font-size: 14px; line-height: 1.55; }
+      .platform .step { display: flex; gap: 12px; align-items: center; padding: 11px 0; border-top: 1px solid rgba(246,242,229,.09); font-size: 14.5px; color: #dfe3cb; }
+      .platform .step .n {
+        width: 28px; height: 28px; border-radius: 50%; flex: none; background: rgba(217,227,108,.16); color: var(--lime);
+        display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;
+      }
+      .platform .progress { height: 8px; border-radius: 99px; background: rgba(246,242,229,.12); margin-top: 18px; overflow: hidden; }
+      .platform .progress i { display: block; height: 100%; width: 34%; background: var(--lime); border-radius: 99px; }
+      .points { display: grid; gap: 18px; }
+      .point { display: flex; gap: 18px; }
+      .point .n {
+        font-family: var(--serif); font-size: 30px; color: var(--lime); line-height: 1; flex: none; width: 44px;
+      }
+      .point h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; margin: 0 0 8px; }
+      .point p { margin: 0; line-height: 1.65; color: #c6cbb0; font-size: 15.5px; }
+
+      /* ---------- Tracks ---------- */
+      .tracks { margin-top: 50px; border-top: 1px solid rgba(32,38,15,.12); }
+      .track-row {
+        display: grid; grid-template-columns: 92px 1fr auto; gap: 26px; align-items: center;
+        padding: 30px 6px; border-bottom: 1px solid rgba(32,38,15,.12);
+      }
+      .track-row .num { font-family: var(--serif); font-size: 44px; color: #98a05e; line-height: 1; }
+      .track-row h3 { font-family: var(--serif); font-weight: 400; font-size: 25px; margin: 0 0 6px; }
+      .track-row h3 em { color: #7a8c1e; }
+      .track-row p { margin: 0; color: #454c30; line-height: 1.6; font-size: 15.5px; max-width: 620px; }
+      .track-row .weeks {
+        font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+        background: var(--olive); color: var(--lime); padding: 9px 15px; border-radius: 999px; white-space: nowrap;
+      }
+
+      /* ---------- Gallery ---------- */
+      .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 50px; }
+      .tile { border-radius: var(--radius); overflow: hidden; position: relative; min-height: 240px; display: flex; align-items: flex-end; }
+      .tile svg.art { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .tile figcaption {
+        position: relative; z-index: 2; width: 100%; padding: 18px 22px;
+        background: linear-gradient(transparent, rgba(9,12,4,.72)); color: var(--cream);
+        font-size: 14.5px; font-weight: 600; letter-spacing: .02em;
+      }
+      .tile figcaption small { display: block; font-weight: 400; color: #ccd2b2; margin-top: 3px; font-size: 13px; }
+
+      /* ---------- Brand block ---------- */
+      .brand-block { text-align: center; }
+      .brand-block .mark { width: 64px; height: 64px; margin: 0 auto 26px; object-fit: contain; display: block; }
+      .brand-block h2 { margin-left: auto; margin-right: auto; }
+      .brand-block .lead { margin: 0 auto; }
+      .values-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 34px; }
+      .values-row span { border: 1px solid rgba(32,38,15,.2); border-radius: 999px; padding: 9px 16px; font-size: 13.5px; font-weight: 600; letter-spacing: .04em; }
+
+      /* ---------- Final / interest ---------- */
+      .final-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+      form.interest { display: grid; gap: 14px; }
+      form.interest label { font-size: 13.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #a9b184; display: grid; gap: 8px; }
+      form.interest input, form.interest select {
+        font-family: var(--sans); font-size: 16px; color: var(--cream);
+        background: rgba(246,242,229,.06); border: 1px solid rgba(246,242,229,.22);
+        border-radius: 14px; padding: 13px 16px; min-height: 50px; width: 100%;
+      }
+      form.interest select option { color: #111; }
+      form.interest input:focus, form.interest select:focus { outline: 2px solid var(--lime); outline-offset: 1px; border-color: transparent; }
+      .form-done {
+        display: none; border: 1px solid rgba(217,227,108,.4); background: rgba(217,227,108,.08);
+        border-radius: var(--radius); padding: 30px 28px;
+      }
+      .form-done.show { display: block; }
+      .form-done h3 { font-family: var(--serif); font-weight: 400; font-size: 25px; margin: 0 0 10px; }
+      .form-done p { margin: 0; line-height: 1.65; color: #c6cbb0; font-size: 15.5px; }
+      .recap-list { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 0; }
+      .recap-list li { padding: 13px 0; border-top: 1px solid rgba(246,242,229,.13); font-size: 15.5px; display: flex; gap: 12px; align-items: baseline; color: #dfe3cb; }
+      .recap-list li::before { content: "✳"; color: var(--gold); font-size: 13px; }
+
+      /* ---------- FAQ ---------- */
+      .faq { max-width: 820px; margin: 46px auto 0; }
+      .faq-item { border-top: 1px solid rgba(32,38,15,.14); }
+      .faq-item:last-child { border-bottom: 1px solid rgba(32,38,15,.14); }
+      .faq-q {
+        width: 100%; background: none; border: 0; cursor: pointer; text-align: left;
+        display: flex; justify-content: space-between; align-items: center; gap: 20px;
+        padding: 24px 6px; min-height: 56px;
+        font-family: var(--serif); font-size: 20px; color: var(--ink); line-height: 1.35;
+      }
+      .faq-q .plus {
+        flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(32,38,15,.25);
+        display: flex; align-items: center; justify-content: center; font-family: var(--sans); font-size: 19px;
+        transition: transform .25s ease, background .25s ease;
+      }
+      .faq-item.open .faq-q .plus { transform: rotate(45deg); background: var(--lime); border-color: transparent; }
+      .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+      .faq-a p { margin: 0; padding: 0 6px 26px; line-height: 1.7; color: #454c30; font-size: 16px; max-width: 680px; }
+
+      /* ---------- Closing / footer ---------- */
+      .closing { text-align: center; }
+      .closing h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 5.5vw, 62px); line-height: 1.1; margin: 0 auto 20px; max-width: 820px; }
+      .closing h2 em { color: var(--lime); }
+      .closing .closing-sub { margin: 0 auto 30px; max-width: 620px; font-size: 17px; line-height: 1.65; color: #c6cbb0; }
+      .closing .closing-note { margin: 14px 0 0; font-size: 13.5px; color: #98a287; }
+      .closing .closing-feedback {
+        display: none; max-width: 520px; margin: 20px auto 0; padding: 16px 20px;
+        border-radius: 16px; background: rgba(217,227,108,.1); border: 1px solid rgba(217,227,108,.3);
+        color: #dfe3cb; font-size: 14.5px; line-height: 1.55;
+      }
+      .closing .closing-feedback.show { display: block; }
+      footer.site { background: var(--olive-deep); border-top: 1px solid rgba(246,242,229,.08); padding: 44px 24px 54px; text-align: center; }
+      footer.site .brand { justify-content: center; }
+      footer.site .logo-full { height: 38px; }
+      footer.site p { margin: 14px 0 0; font-size: 13.5px; color: #8c947d; }
+
+      .cta-band { text-align: center; }
+      .cta-band .btn { margin-top: 8px; }
+
+      /* ---------- Scroll reveal ---------- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1);
+        transition-delay: var(--d, 0ms);
+      }
+      .reveal.in { opacity: 1; transform: translateY(0); }
+
+      @media (max-width: 960px) {
+        .intro-grid, .onboard-grid, .final-grid { grid-template-columns: 1fr; gap: 40px; }
+        .belief-grid, .who-grid { grid-template-columns: 1fr; }
+        .benefits { grid-template-columns: 1fr 1fr; }
+        .benefit, .benefit.wide { grid-column: span 2; }
+        .gallery { grid-template-columns: 1fr 1fr; }
+        .pad { padding: 64px 0; }
+      }
+      @media (max-width: 620px) {
+        .gallery { grid-template-columns: 1fr; }
+        .track-row { grid-template-columns: 56px 1fr; }
+        .track-row .weeks { grid-column: 2; justify-self: start; }
+        .track-row .num { font-size: 34px; }
+        header.site .brand .name { font-size: 17px; }
+        header.site .brand .logo-full { height: 36px; }
+        header .btn { padding: 9px 15px; font-size: 13px; }
+        .hero { padding-top: 70px; }
+        .carousel-head { flex-direction: column; align-items: flex-start; }
+        .poster-card { padding: 36px 20px; }
+        .poster-card .poster-sub { font-size: 15.5px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .btn, .arrow, .faq-a, .faq-q .plus, .reveal { transition: none; opacity: 1; transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <header class="site">
+      <div class="bar">
+        <a class="brand" href="#topo" aria-label="Futuro Próprio — início">
+          <img class="logo-full" src="logo-header.png" alt="Futuro Próprio" width="97" height="44" />
+        </a>
+      </div>
+    </header>
+
+    <!-- ============ HERO — Omni animated cover with full-width grid ============ -->
+    <section class="hero" id="topo">
+      <div class="hero-grid-bg" aria-hidden="true">
+        <div class="hero-grid-plane"></div>
+      </div>
+      <div class="hero-cover-wrap">
+        <div class="hero-cover-frame">
+          <video class="hero-cover" src="omni-hero.mp4" poster="og-cover.jpg" autoplay loop muted playsinline preload="auto" width="1280" height="720" aria-label="Futuro Próprio — Construa o seu futuro"></video>
+        </div>
+      </div>
+      <div class="hero-inner">
+        <p class="sub">Audiência própria, venda direta e IA.<br>Entenda como rentabilizar no futuro do trabalho.</p>
+        <div class="cta-row">
+          <a class="btn btn-lime" href="#manifesto">Ver como funciona</a>
+          <a class="btn btn-ghost" href="#para-quem">Para quem é</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ APRESENTAÇÃO + CARTÃO DA COMUNIDADE ============ -->
+    <section class="light pad" id="apresentacao">
+      <div class="wrap intro-grid">
+        <div class="reveal">
+          <p class="kicker">Apresentação</p>
+          <h2 class="title">Soberania profissional. <em>Para sempre.</em></h2>
+          <p class="lead">Chega de ficar perdido. Ferramentas mudam em ritmo frenético a cada semana, mas os fundamentos permanecem. Aqui você aprende a construir audiência, posicionar seu valor e criar autonomia real no trabalho e na renda.</p>
+        </div>
+        <aside class="soon-card reveal" style="--d:110ms">
+          <span class="tag">A comunidade</span>
+          <h3>Futuro Próprio</h3>
+          <p>Um ponto de encontro atemporal para quem enxerga para onde o trabalho está caminhando e quer construir o próprio espaço, com troca real entre membros.</p>
+          <ul>
+            <li>Soberania e posicionamento de longo prazo</li>
+            <li>Troca de experiências e rede entre membros</li>
+            <li>Audiência própria e venda direta</li>
+            <li>IA como alavanca no dia a dia</li>
+          </ul>
+          <a class="btn btn-lime" href="#entrar">Quero fazer parte</a>
+          <p class="fineprint">Fundamentos para atravessar qualquer ciclo.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ MANIFESTO ============ -->
+    <section class="dark pad" id="manifesto">
+      <div class="wrap">
+        <p class="kicker">Manifesto</p>
+        <div class="poster-card reveal">
+          <img class="poster-bg" src="manifesto-poster.jpg" alt="" aria-hidden="true" loading="lazy" width="2720" height="1530" />
+          <div class="poster-content">
+            <p class="big">O mundo do trabalho está se fragmentando. Tome as rédeas do seu <em>futuro próprio.</em></p>
+            <p class="poster-sub">A inteligência artificial vai redesenhar todas as indústrias. Enquanto a maioria enxerga uma ruptura ameaçadora, outros veem na mudança a oportunidade de suas vidas.</p>
+          </div>
+        </div>
+        <div class="belief-grid">
+          <article class="belief reveal" style="--d:0ms">
+            <div class="belief-art">
+              <img src="crenca-01.jpg" alt="Escultura minimalista de coluna clássica verde-oliva com anéis dourados" loading="lazy" />
+            </div>
+            <span class="n">Crença 01</span>
+            <h3>Fundamentos são <em>atemporais</em></h3>
+            <p>Saber resolver problemas reais, comunicar com clareza e se posicionar atravessa qualquer ciclo tecnológico.</p>
+          </article>
+          <article class="belief reveal" style="--d:90ms">
+            <div class="belief-art">
+              <img src="crenca-02.jpg" alt="Escultura minimalista de farol dourado sobre base sólida verde-oliva" loading="lazy" />
+            </div>
+            <span class="n">Crença 02</span>
+            <h3>Soberania vem da própria <em>base</em></h3>
+            <p>Eliminar intermediários sempre foi a receita de sucesso para qualquer pessoa.</p>
+          </article>
+          <article class="belief reveal" style="--d:180ms">
+            <div class="belief-art">
+              <img src="crenca-03.jpg" alt="Escultura minimalista de quatro pilares conectados por arcos dourados a um núcleo central" loading="lazy" />
+            </div>
+            <span class="n">Crença 03</span>
+            <h3>Comunidade gera <em>conexão real</em></h3>
+            <p>Na era da IA, trocar com pessoas na mesma jornada abre novos modelos de negócio, parcerias e futuros sócios para empreender junto.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PARA QUEM É ============ -->
+    <section class="light pad" id="para-quem">
+      <div class="wrap">
+        <p class="kicker">Para quem é</p>
+        <h2 class="title">Para quem quer <em>autonomia</em> em qualquer momento da jornada</h2>
+        <div class="who-grid" style="margin-top:44px;">
+          <article class="who alt reveal" style="--d:0ms">
+            <div class="who-media">
+              <img src="who-01.jpg" alt="Profissional independente em estúdio próprio com microfone e notebook" loading="lazy" />
+            </div>
+            <h3>Já empreende ou presta serviço</h3>
+            <p>Você já entrega valor, mas quer sair da guerra de preço, construir audiência própria e ganhar autonomia financeira.</p>
+            <ul>
+              <li>Audiência a partir do que você já domina</li>
+              <li>Posicionamento para cobrar pelo valor</li>
+              <li>IA para escalar sem inflar estrutura</li>
+            </ul>
+          </article>
+          <article class="who reveal" style="--d:90ms">
+            <div class="who-media">
+              <img class="crop-closer" src="who-02.jpg" alt="Profissional olhando pela janela em ambiente claro planejando transição de carreira" loading="lazy" />
+            </div>
+            <h3>Estagnado na carreira</h3>
+            <p>Sente que o modelo tradicional travou seu crescimento e sua satisfação pessoal, e quer construir uma saída estruturada.</p>
+            <ul>
+              <li>Transição segura sem largar tudo no escuro</li>
+              <li>Novas fontes de renda com o que você sabe</li>
+              <li>Clareza de direção para os próximos anos</li>
+            </ul>
+          </article>
+          <article class="who reveal" style="--d:180ms">
+            <div class="who-media">
+              <img src="who-03.jpg" alt="Jovem focado anotando ideias no caderno ao lado do notebook" loading="lazy" />
+            </div>
+            <h3>Estudante ou começando agora</h3>
+            <p>Quer entrar no mercado já entendendo as regras do futuro do trabalho, sem depender apenas de currículo e diploma.</p>
+            <ul>
+              <li>Habilidades valorizadas na era da IA</li>
+              <li>Primeira audiência e primeiros projetos reais</li>
+              <li>Contato direto com quem já está em campo</li>
+            </ul>
+          </article>
+        </div>
+        <p class="also">Também para <b>criadores, freelancers</b> e quem busca mais satisfação pessoal com o próprio trabalho.</p>
+        <div class="cta-band" style="margin-top:34px;">
+          <a class="btn btn-dark" href="#o-que-recebe">Ver pilares da comunidade</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ O QUE VEM POR AÍ (PILARES) ============ -->
+    <section class="light-2 pad" id="o-que-recebe">
+      <div class="wrap">
+        <p class="kicker">Pilares</p>
+        <h2 class="title">O que você <em>encontra</em> aqui</h2>
+        <p class="lead">Fundamentos atemporais, troca entre membros e prática aplicada para construir autonomia.</p>
+
+        <div class="benefits">
+          <article class="benefit b-pink wide reveal" style="--d:0ms">
+            <div class="ic">▶</div>
+            <h3>Audiência com vídeo</h3>
+            <p>Roteiro, gravação e constância para transformar conteúdo em confiança e demanda direta.</p>
+            <div class="mock">
+              <div class="row"><span class="play">▶</span><div style="flex:1;"><strong>Como construir autoridade sem depender de algoritmo</strong></div><span class="chip">YouTube</span></div>
+              <div class="row"><span class="play">▶</span><div style="flex:1;"><strong>Cortes e textos que trazem o cliente certo</strong></div><span class="chip">Distribuição</span></div>
+            </div>
+          </article>
+          <article class="benefit b-sky wide reveal" style="--d:80ms">
+            <div class="ic">◎</div>
+            <h3>Contas reais de margem</h3>
+            <p>Quanto fica com intermediários e como estruturar ofertas diretas com mais valor para você.</p>
+            <div class="mock">
+              <div class="row"><span class="pic" style="background:#b7d3e4;"></span><div style="flex:1;"><strong>Serviço via plataforma vs. venda direta</strong></div><span class="chip">Estudos de caso</span></div>
+              <div class="row"><span class="pic" style="background:#d9b7c3;"></span><div style="flex:1;"><strong>Precificação por valor e recorrência</strong></div><span class="chip">Números</span></div>
+            </div>
+          </article>
+
+          <article class="benefit b-butter reveal" style="--d:0ms">
+            <div class="ic">✎</div>
+            <h3>Fundamentos atemporais</h3>
+            <p>Princípios de soberania, oferta, escrita e posicionamento que continuam valendo daqui a 10 anos.</p>
+          </article>
+          <article class="benefit b-mint reveal" style="--d:80ms">
+            <div class="ic">◆</div>
+            <h3>Especialização</h3>
+            <p>Como escolher um recorte claro e competir por valor, não por menor preço.</p>
+          </article>
+          <article class="benefit b-lilac reveal" style="--d:160ms">
+            <div class="ic">✦</div>
+            <h3>Comunidade ativa</h3>
+            <p>Troca de experiências, análises em grupo e networking com pessoas na mesma direção.</p>
+          </article>
+
+          <article class="benefit b-cream wide reveal" style="--d:80ms">
+            <div class="ic">✚</div>
+            <h3>IA para operação solo</h3>
+            <p>Pesquisa, atendimento, roteiro e automação. Faça sozinho o que antes exigia equipe.</p>
+            <div class="mock">
+              <div class="row"><span class="chip">Pesquisa e estratégia</span><span class="chip">Automação</span><span class="chip">Atendimento</span></div>
+              <div class="row"><span class="chip">Roteiro de vídeo</span><span class="chip">Modelos de negócio</span><span class="chip">Análise de dados</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="cta-band" style="margin-top:44px;">
+          <a class="btn btn-dark" href="#faq">Perguntas frequentes</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ A MARCA ============ -->
+    <section class="light pad">
+      <div class="wrap brand-block reveal">
+        <img class="mark" src="logo-mark.png" alt="Símbolo Futuro Próprio" width="64" height="64" />
+        <p class="kicker">Propósito</p>
+        <h2 class="title">Por que o Futuro Próprio <em>existe</em></h2>
+        <p class="lead">Uma comunidade construída para unir visão de futuro, autonomia financeira e troca genuína entre pessoas que querem construir o próprio caminho.</p>
+        <div class="values-row">
+          <span>Autonomia financeira</span><span>Satisfação pessoal</span><span>Rede de contatos</span><span>Visão de longo prazo</span><span>Aprendizado contínuo</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="light-2 pad" id="faq">
+      <div class="wrap">
+        <div class="center">
+          <p class="kicker">Perguntas frequentes</p>
+          <h2 class="title">Dúvidas <em>comuns</em></h2>
+        </div>
+        <div class="faq" id="faqList">
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">O que é o Futuro Próprio?<span class="plus">+</span></button>
+            <div class="faq-a"><p>É uma comunidade e projeto de conteúdo atemporal sobre soberania profissional, audiência própria, venda direta e inteligência artificial no futuro do trabalho.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">Isso serve para quem ainda é estudante ou está em emprego CLT?<span class="plus">+</span></button>
+            <div class="faq-a"><p>Sim. O objetivo é construir base, clareza de posicionamento e transição estruturada no seu ritmo, sem precisar largar tudo no escuro.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">O conteúdo não fica datado rápido com tanta mudança de IA?<span class="plus">+</span></button>
+            <div class="faq-a"><p>Não, porque ferramentas são só meio. O núcleo da comunidade ensina soberania, leitura de cenário, oferta e comunicação, fundamentos que atravessam qualquer onda tecnológica.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">Preciso já ter um negócio para participar?<span class="plus">+</span></button>
+            <div class="faq-a"><p>Não. Quem já empreende ou presta serviço ganha margem e escala; quem está começando constrói a primeira base com as pessoas certas ao lado.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">Preciso aparecer em vídeo e redes sociais?<span class="plus">+</span></button>
+            <div class="faq-a"><p>Ajuda a construir confiança mais rápido, mas você escolhe o formato: vídeo, texto, áudio ou bastidores.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">Como a inteligência artificial entra nisso?<span class="plus">+</span></button>
+            <div class="faq-a"><p>Para pesquisar, produzir, automatizar e testar novos modelos de negócio. Mais capacidade de entrega com operação enxuta.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">Preciso largar marketplaces e plataformas?<span class="plus">+</span></button>
+            <div class="faq-a"><p>Não. A ideia é reduzir a dependência aos poucos, construindo seu próprio canal direto.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FECHAMENTO (CONVERSÃO) ============ -->
+    <section class="dark-deep pad closing" id="entrar">
+      <div class="wrap reveal">
+        <p class="kicker">Entre para a comunidade</p>
+        <h2>Construa sua soberania. <em>Caminhe com quem pensa igual.</em></h2>
+        <p class="closing-sub">Garanta seu acesso ao Futuro Próprio para dominar os fundamentos do novo trabalho, trocar com outros construtores e tirar seus projetos do papel.</p>
+        <button class="btn btn-lime" type="button" id="joinBtn">Entrar para a comunidade</button>
+        <p class="closing-note">Turma fundadora em preparação.</p>
+        <div class="closing-feedback" id="joinFeedback" role="status" aria-live="polite">
+          As inscrições da turma fundadora estão em preparação. Assim que o link oficial abrir, este botão levará direto para a página de entrada.
+        </div>
+      </div>
+    </section>
+
+    <footer class="site">
+      <a class="brand" href="#topo" aria-label="Futuro Próprio — voltar ao topo">
+        <img class="logo-full" src="logo-header.png" alt="Futuro Próprio" width="84" height="38" />
+      </a>
+      <p>Comunidade sobre soberania e o futuro do trabalho.</p>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+        /* FAQ accordion */
+        var items = document.querySelectorAll(".faq-item");
+        items.forEach(function (item) {
+          var q = item.querySelector(".faq-q");
+          var a = item.querySelector(".faq-a");
+          q.addEventListener("click", function () {
+            var open = item.classList.contains("open");
+            items.forEach(function (it) {
+              it.classList.remove("open");
+              it.querySelector(".faq-a").style.maxHeight = "0px";
+              it.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+            });
+            if (!open) {
+              item.classList.add("open");
+              a.style.maxHeight = a.scrollHeight + "px";
+              q.setAttribute("aria-expanded", "true");
+            }
+          });
+        });
+
+        /* Scroll reveal (also marks elements above/inside viewport after anchor jumps) */
+        var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+        function checkReveals() {
+          var limit = window.innerHeight * 0.94;
+          reveals = reveals.filter(function (el) {
+            var rect = el.getBoundingClientRect();
+            if (rect.top <= limit) {
+              el.classList.add("in");
+              return false;
+            }
+            return true;
+          });
+          if (!reveals.length) {
+            window.removeEventListener("scroll", checkReveals);
+          }
+        }
+        window.addEventListener("scroll", checkReveals, { passive: true });
+        window.addEventListener("hashchange", function () { setTimeout(checkReveals, 80); });
+        checkReveals();
+
+        /* Closing CTA temporary notice */
+        var joinBtn = document.getElementById("joinBtn");
+        var joinFeedback = document.getElementById("joinFeedback");
+        if (joinBtn && joinFeedback) {
+          joinBtn.addEventListener("click", function () {
+            joinFeedback.classList.toggle("show");
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
